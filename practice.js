@@ -1423,7 +1423,7 @@
 
 
 
-const { log } = require("console");
+const { log, error } = require("console");
 // =============================================================================================================
 
 
@@ -2580,12 +2580,18 @@ app.get('/feeling', (req, res)=> {
 });
 
 
-// Route 
-app.get('/sad', (req, res)=> {
-    res.send ("Welcome To My Website wht uou like..! but she didn't like me at all")
+// Route
+app.get('/sad', (req, res, next) => {
+    return next(new Error("something going wrong..!!"));
 });
 
 
+// Error Handling Middleware
+app.use((err, req, res, next) => {
+    console.log(err.stack);
+
+    res.status(500).send('your mission failed..!');
+});
 
 app.listen(3000)
 
