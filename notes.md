@@ -3501,11 +3501,133 @@ app.use((err, req, res, next) => {
 
 
 
+# Express.js Error Handling
+
+## 1. What is Error Handling?
+
+Error Handling হলো আমাদের Application-এ কোনো সমস্যা হলে সেটাকে সুন্দরভাবে Handle করার পদ্ধতি।
+
+ধরো, একজন User Website-এর `/sad` route-এ গেল। সেখানে কোনো সমস্যা হলে আমরা চাই না Website অস্বাভাবিক আচরণ করুক।
+
+আমরা চাই:
+- Error তৈরি হবে।
+- Error Handler সেই Error গ্রহণ করবে।
+- Browser-এ একটি Error Message দেখাবে।
+
+এটাই Error Handling।
+
+## 2. Creating an Error
+
+```js
+app.get('/sad', (req, res, next) => {
+    return next(new Error("Something went wrong"));
+});
+```
+
+এখানে কী হচ্ছে?
+
+- `app.get('/sad')` → User `/sad` route-এ গেলে এই Code চলবে।
+- `new Error()` → একটি নতুন Error তৈরি করবে।
+- `next(error)` → Error-টি Express-এর Error Handler-এর কাছে পাঠাবে।
+
+সহজভাবে, `next(error)` Express-কে বলে যে একটি সমস্যা হয়েছে, তাই Error Handler চালাও।
+
+## 3. Error Handling Middleware
+
+```js
+app.use((err, req, res, next) => {
+    console.log(err.stack);
+
+    res.status(500).send('Something went wrong!');
+});
+```
+
+এখানে:
+
+- `err` → আগের Route থেকে আসা Error গ্রহণ করে।
+- `req` → User-এর Request সম্পর্কিত তথ্য রাখে।
+- `res` → User-কে Response পাঠাতে সাহায্য করে।
+- `next` → প্রয়োজন হলে পরবর্তী Middleware-এ পাঠায়।
+- `console.log(err.stack)` → Terminal-এ Error-এর বিস্তারিত দেখায়।
+- `res.status(500)` → HTTP 500 Internal Server Error Status পাঠায়।
+- `res.send()` → Browser-এ Message পাঠায়।
+
+## 4. Difference Between next() and next(error)
+
+### Normal Middleware
+
+```js
+app.use((req, res, next) => {
+    console.log("Normal Middleware");
+    next();
+});
+```
+
+`next()` ব্যবহার করলে Express পরবর্তী সাধারণ Middleware বা Route-এ যায়।
+
+### Error Middleware
+
+```js
+app.get('/sad', (req, res, next) => {
+    next(new Error("Something went wrong"));
+});
+```
+
+`next(error)` ব্যবহার করলে Express সাধারণ Middleware বাদ দিয়ে Error Handling Middleware-এ যায়।
+
+## 5. Complete Example
+
+```js
+const express = require('express');
+const app = express();
+
+app.get('/sad', (req, res, next) => {
+    next(new Error("Something went wrong"));
+});
+
+app.use((err, req, res, next) => {
+    console.log(err.stack);
+
+    res.status(500).send('Something went wrong!');
+});
+
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+});
+```
+
+Browser-এ Visit করো:
+
+`http://localhost:3000/sad`
+
+তাহলে Browser-এ দেখাবে:
+
+```text
+Something went wrong!
+```
+
+Terminal-এ Error-এর বিস্তারিত দেখা যাবে।
+
+## 6. Important Things to Remember
+
+1. `new Error()` দিয়ে নতুন Error তৈরি করা যায়।
+2. `next(error)` দিয়ে Error পাঠানো যায়।
+3. Error Middleware-এর চারটি Parameter থাকে: `(err, req, res, next)`।
+4. `err.stack` দিয়ে Error-এর বিস্তারিত দেখা যায়।
+5. HTTP Status `500` মানে Internal Server Error।
+6. Error Middleware সাধারণত সব Route এবং সাধারণ Middleware-এর পরে রাখা হয়।
+
+## My Understanding
+
+Error Handling মানে Application-এ কোনো সমস্যা হলে সেটাকে Handle করা।
+
+`next(error)` Error তৈরি করে না, এটি তৈরি করা Error-টি Express-এর Error Handling Middleware-এ পাঠায়।
+
+Error Middleware সেই Error গ্রহণ করে এবং User-কে একটি উপযুক্ত Response দেয়।
 
 
-
-
-
+<!-- ============================================================================================================ -->
+<!-- ============================================================================================================ -->
 
 
 
