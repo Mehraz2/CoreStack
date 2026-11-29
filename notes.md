@@ -3437,11 +3437,65 @@ app.listen(3000);
 
 
 
+## Error Handling in Express.js
+
+**Error Handling** হলো এমন একটি ব্যবস্থা, যার মাধ্যমে Server বা Program-এ কোনো Error হলে সেটি শনাক্ত করে সঠিকভাবে Handle করা হয়।
+
+### কেন Error Handling প্রয়োজন?
+- Server যেন হঠাৎ বন্ধ হয়ে না যায়।
+- Error হলে Client-কে উপযুক্ত Response দেওয়া যায়।
+- Developer সহজে Error খুঁজে বের করতে পারে।
+
+### Example
+
+```js
+app.get('/profile', (req, res, next) => {
+    const err = new Error("Something went wrong!");
+    next(err);
+});
+
+// Error Handling Middleware
+app.use((err, req, res, next) => {
+    console.log(err.message);
+    res.status(500).send("Internal Server Error!");
+});
+```
+
+### গুরুত্বপূর্ণ বিষয়
+
+- `new Error()` — একটি Error তৈরি করে।
+- `next(err)` — Error-টি Error Handling Middleware-এর কাছে পাঠায়।
+- `err` — Error-এর তথ্য ধরে রাখে।
+- `res.status(500)` — HTTP 500 status code সেট করে।
+- `res.send()` — Client-কে Error Response পাঠায়।
+
+### Normal Middleware vs Error Handling Middleware
+
+**Normal Middleware:**
+```js
+app.use((req, res, next) => {
+    next();
+});
+```
+
+**Error Handling Middleware:**
+```js
+app.use((err, req, res, next) => {
+    res.status(500).send("Something went wrong!");
+});
+```
+
+পার্থক্য: Error Handling Middleware-এর প্রথম Parameter হলো `err`।
+
+### Error Handling Flow
+
+`Request → Route → next(err) → Error Handling Middleware → Error Response`
+
+**মনে রাখবে:** `next()` পরবর্তী Middleware বা Route-এ পাঠায়, আর `next(err)` Error Handling Middleware-এর কাছে পাঠায়।
 
 
-
-
-
+<!-- ============================================================================================================ -->
+<!-- ============================================================================================================ -->
 
 
 
