@@ -3638,15 +3638,112 @@ Error Middleware সেই Error গ্রহণ করে এবং User-কে
 
 
 
+# Cookie Parser (Express.js)
+
+## 1. Cookie কী?
+
+Cookie হলো ছোট কিছু Data, যা Browser User-এর Device-এ সংরক্ষণ করে।
+
+উদাহরণ:
+```text
+name = Mehraz
+```
+
+Browser পরবর্তীতে একই Website-এ Request পাঠানোর সময় Cookie Server-কে পাঠাতে পারে।
+
+## 2. Cookie Parser কী?
+
+`cookie-parser` হলো Express.js-এর একটি Middleware Package।
+
+এর কাজ হলো Browser থেকে আসা Cookie-গুলোকে Readable JavaScript Object-এ রূপান্তর করা।
+
+সহজভাবে:
+
+- Browser Cookie পাঠায়।
+- Server Cookie গ্রহণ করে।
+- cookie-parser Cookie Read করে।
+- Express-এর `req.cookies` দিয়ে Cookie-এর Value পাওয়া যায়।
+
+## 3. Installation
+
+```bash
+npm i cookie-parser
+```
+
+এই Command দিয়ে Project-এ cookie-parser Install করা হয়।
+
+## 4. Setup
+
+```javascript
+const express = require('express');
+const cookieParser = require('cookie-parser');
+
+const app = express();
+
+app.use(cookieParser());
+```
+
+এখানে:
+
+- `require('cookie-parser')` দিয়ে Package Import করা হয়েছে।
+- `app.use(cookieParser())` দিয়ে Middleware হিসেবে চালু করা হয়েছে।
+
+## 5. Cookie Read করা
+
+```javascript
+app.get('/', (req, res) => {
+    console.log(req.cookies);
+
+    res.send("Cookie Checking!");
+});
+```
+
+`req.cookies` হলো Cookie Object।
+
+ধরো Browser থেকে এই Cookie এসেছে:
+
+```text
+name = Mehraz
+```
+
+তাহলে:
+
+```javascript
+console.log(req.cookies.name);
+```
+
+Output:
+```text
+Mehraz
+```
+
+## 6. মনে রাখবে
+
+| বিষয় | কাজ |
+|---|---|
+| Cookie | Browser-এ ছোট Data সংরক্ষণ করে |
+| cookie-parser | Cookie Read করতে সাহায্য করে |
+| `app.use()` | Middleware চালু করে |
+| `req.cookies` | Cookie Object Access করে |
+| `req.cookies.name` | নির্দিষ্ট Cookie-এর Value দেয় |
+
+**Important:**
+
+শুধু cookie-parser Install করলে Cookie তৈরি হয় না।
+
+Cookie তৈরি করে Browser-এ পাঠানোর জন্য Express-এর `res.cookie()` ব্যবহার করা যায়।
+
+## 7. সংক্ষেপে
+
+Cookie হলো Browser-এ সংরক্ষিত ছোট Data, আর cookie-parser হলো Express.js-এর Middleware, যা Server-কে Browser থেকে আসা Cookie সহজে Read করতে সাহায্য করে।
 
 
 
 
 
 
-
-
-
+<!-- ===================================================================================================================== -->
+<!-- ===================================================================================================================== -->
 
 
 
