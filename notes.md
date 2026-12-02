@@ -3748,14 +3748,91 @@ Cookie হলো Browser-এ সংরক্ষিত ছোট Data, আর coo
 
 
 
+# Blob (Binary Large Object)
+
+## 1. Blob কী?
+
+Blob-এর পূর্ণরূপ হলো **Binary Large Object**।
+
+Blob হলো JavaScript-এর একটি Object, যার মাধ্যমে Binary Data Handle করা যায়।
+
+সহজভাবে, Image, Audio, Video বা অন্য File-এর মতো Data নিয়ে কাজ করার ক্ষেত্রে Blob ব্যবহার করা হয়।
+
+## 2. Blob কেন ব্যবহার হয়?
+
+ধরো, আমরা একটি Website তৈরি করছি, যেখানে User Image Upload করবে।
+
+সেই Image-এর Data Handle করার জন্য Blob ব্যবহার করা যেতে পারে।
+
+Blob-এর কিছু ব্যবহার:
+
+- Image Data
+- Audio Data
+- Video Data
+- PDF বা অন্যান্য File Data
+
+## 3. JavaScript-এ Blob তৈরি করা
+
+```javascript
+const data = new Blob(["Hello Mehraz!"], {
+    type: "text/plain"
+});
+
+console.log(data);
+```
+
+এখানে:
+
+- `new Blob()` দিয়ে একটি Blob Object তৈরি করা হয়েছে।
+- `"Hello Mehraz!"` হলো Blob-এর ভিতরের Data।
+- `type` দিয়ে Data-এর MIME Type নির্ধারণ করা হয়েছে।
+- `"text/plain"` বোঝায় এটি সাধারণ Text Data।
+
+## 4. Blob-এর Size এবং Type দেখা
+
+```javascript
+const data = new Blob(["Hello Mehraz!"], {
+    type: "text/plain"
+});
+
+console.log(data.size);
+console.log(data.type);
+```
+
+এখানে:
+
+- `data.size` = Blob-এর Data কত Byte।
+- `data.type` = Blob-এর MIME Type।
+
+Output:
+
+```text
+13
+text/plain
+```
+
+## 5. Blob এবং Cookie-এর পার্থক্য
+
+| Blob | Cookie |
+|---|---|
+| Binary Data Handle করে | ছোট Data সংরক্ষণ করে |
+| File ও Media নিয়ে কাজ করতে পারে | Browser ও Server-এর মধ্যে তথ্য আদান-প্রদানে ব্যবহৃত হয় |
+| JavaScript-এর Built-in Object | Browser-এর Cookie Mechanism |
+
+## 6. মনে রাখবে
+
+Blob-এর পূর্ণরূপ Binary Large Object।
+
+JavaScript-এ Blob ব্যবহার করে বিভিন্ন ধরনের Data, যেমন Text, Image বা File-এর Binary Representation Handle করা যায়।
+
+**মূল কথা:** Blob হলো Data Handle করার একটি উপায়, বিশেষ করে File ও Media Data-এর ক্ষেত্রে।
 
 
 
 
 
-
-
-
+<!-- ================================================================================================================================================= -->
+<!-- ================================================================================================================================================== -->
 
 
 
