@@ -3840,6 +3840,145 @@ JavaScript-এ Blob ব্যবহার করে বিভিন্ন ধর
 
 
 
+# Express.js – Form Handling with `express.urlencoded()`
+
+## 1. Form Handling কী?
+
+যখন কোনো website-এ user নিজের Name, Email বা Password লিখে Submit করে, তখন সেই data server-এ পাঠানো হয়।
+
+Express.js দিয়ে এই data receive এবং read করতে পারি।
+
+## 2. `express.urlencoded()` কী?
+
+```js
+app.use(express.urlencoded({ extended: true }));
+```
+
+এটি একটি Middleware।
+
+এর কাজ হলো HTML Form থেকে আসা data বুঝতে সাহায্য করা।
+
+সহজভাবে:
+
+- HTML Form data পাঠায়।
+- `express.urlencoded()` সেই data বুঝতে পারে।
+- Express সেই data `req.body`-তে রাখে।
+
+## 3. Complete Example
+
+```js
+const express = require('express');
+const app = express();
+
+// Middleware
+app.use(express.urlencoded({ extended: true }));
+
+// HTML Form
+app.get('/', (req, res) => {
+    res.send(`
+        <form action="/data" method="POST">
+            <input name="username" placeholder="Your Name">
+            <input name="email" placeholder="Your Email">
+            <button type="submit">Submit</button>
+        </form>
+    `);
+});
+
+// Receive Form Data
+app.post('/data', (req, res) => {
+    console.log(req.body);
+    res.send("Data Received!");
+});
+
+app.listen(3000);
+```
+
+## 4. Code-এর কাজ বুঝি
+
+### `app.use()`
+
+```js
+app.use(express.urlencoded({ extended: true }));
+```
+
+এটি Middleware-কে Express application-এ যুক্ত করে।
+
+### HTML Form
+
+```html
+<form action="/data" method="POST">
+```
+
+- `action="/data"` → Form Submit হলে `/data` route-এ যাবে।
+- `method="POST"` → POST request পাঠাবে।
+
+### Input
+
+```html
+<input name="username">
+<input name="email">
+```
+
+`name` attribute-এর মাধ্যমে input-এর পরিচয় নির্ধারিত হয়।
+
+### POST Route
+
+```js
+app.post('/data', (req, res) => {
+    console.log(req.body);
+});
+```
+
+- `app.post()` → POST request receive করে।
+- `req` → Request-এর তথ্য রাখে।
+- `req.body` → Form থেকে পাঠানো data রাখে।
+- `res.send()` → Browser-এ response পাঠায়।
+
+## 5. কীভাবে Data Flow করে?
+
+```text
+User Form পূরণ করে
+       ↓
+Submit Button Click
+       ↓
+POST Request পাঠায়
+       ↓
+express.urlencoded()
+       ↓
+req.body-তে Data পাওয়া যায়
+       ↓
+Server Data ব্যবহার করে
+```
+
+## 6. Expected Output
+
+User যদি লেখে:
+
+- username: Mehraz
+- email: mehraz@gmail.com
+
+তাহলে Terminal-এ দেখা যাবে:
+
+```js
+{
+    username: 'Mehraz',
+    email: 'mehraz@gmail.com'
+}
+```
+
+## 7. গুরুত্বপূর্ণ বিষয়
+
+- `express.urlencoded()` HTML Form-এর URL-encoded data parse করে।
+- `req.body` থেকে submitted data পাওয়া যায়।
+- Middleware অবশ্যই data receive করা route-এর আগে লিখতে হবে।
+- `name` attribute না থাকলে সেই input-এর value সাধারণত Form data-তে পাঠানো হয় না।
+- `req.body`-এর data সরাসরি বিশ্বাস করা যাবে না; প্রয়োজন অনুযায়ী validate করতে হবে।
+
+## 8. মনে রাখার সহজ নিয়ম
+
+**Form → POST Request → Middleware → req.body**
+
+এই চারটি ধাপ বুঝতে পারলে Express Form Handling-এর মূল ধারণাটি পরিষ্কার হবে।
 
 
 
@@ -3847,8 +3986,7 @@ JavaScript-এ Blob ব্যবহার করে বিভিন্ন ধর
 
 
 
-
-
+<!-- -------------------------------------------------------------------------------------------------------------------------- -->
 
 
 
